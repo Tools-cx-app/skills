@@ -26,7 +26,7 @@ def check(name):
     assert fields["description"].startswith("Use when")
     assert len(fields["description"]) <= 500
     assert len(front[1]) <= 1024
-    for section in ("适用", "步骤", "示例", "误区", "来源"):
+    for section in ("When to Use", "Steps", "Example", "Common Mistakes", "Sources"):
         assert section in text, f"{name}: missing {section}"
     sources = ROOT / name / "references/sources.md"
     assert sources.is_file()

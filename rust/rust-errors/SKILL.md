@@ -3,24 +3,24 @@ name: rust-errors
 description: Use when Rust work involves Option, Result, panic!, the question-mark operator, error conversion, CLI failures, validation, or recoverability decisions.
 ---
 
-# Rust 错误处理
+# Rust Error Handling
 
-## 适用
+## When to Use
 
-用于 Book 第6、9、12章。先区分可恢复失败、不可恢复bug和边界退出，再选择返回类型或panic。
+Use for Book chapters 6, 9, and 12. Distinguish recoverable failures, unrecoverable bugs, and boundary-level exit decisions before choosing a return type or panic.
 
-## 步骤
+## Steps
 
-1. 列出每个失败来源、调用方能否恢复以及需要保留的上下文。
-2. 缺失值用`Option`，可解释失败用`Result<T, E>`；错误类型保留足够的来源和边界信息。
-3. 用`?`传播当前函数能处理的错误；在闭包或async块中确认它作用于该边界。
-4. 在输入、文件、环境变量和外部命令边界把错误转成用户可理解的结果。
-5. 只在违反不变量或无法合理恢复时panic；`unwrap`/`expect`必须有可说明的不变量。
-6. 测试成功、缺失、损坏和外部失败路径，明确退出码和stderr行为。
+1. List failure sources, whether callers can recover, and the context they need.
+2. Use `Option` for absence and `Result<T, E>` for explainable failure; preserve sufficient source and boundary information.
+3. Use `?` to propagate compatible errors; inside a closure or async block, confirm which return boundary it affects.
+4. Turn failures at input, file, environment-variable, and external-command boundaries into understandable results.
+5. Panic only for violated invariants or failures that cannot reasonably be recovered from; justify invariants behind `unwrap`/`expect`.
+6. Test success, absence, corrupt input, and external failure paths, including exit codes and stderr behavior.
 
-借鉴Book第12章把配置解析、业务run和main分开：业务函数返回错误，main将诊断写stderr并决定退出码；正常结果写stdout以便管道使用。缺失与失败同时存在时考虑`Result<Option<T>, E>`；不要用`.ok()`无声丢掉需要解释的失败。对于固定示例/测试的unwrap，文档应明确其教学上下文，不把它机械复制到外部输入路径。
+Following Book chapter 12, separate configuration parsing, business logic in `run`, and `main`: business functions return errors, while main writes diagnostics to stderr and chooses the exit code. Write normal output to stdout for pipelines. Consider `Result<Option<T>, E>` when absence and failure coexist; do not silently discard needed failures with `.ok()`. Explain the teaching context of unwrap in fixed examples or tests rather than copying it into external-input paths.
 
-## 示例
+## Example
 
 ```rust
 fn parse_port(input: &str) -> Result<u16, String> {
@@ -33,12 +33,12 @@ fn main() {
 }
 ```
 
-## 误区
+## Common Mistakes
 
-- `Option`不是吞掉错误的方式；有失败原因时使用`Result`。
-- `?`会提前返回，不会捕获、重试或记录错误；需要时显式转换和补充上下文。
-- `panic=abort`不可依赖栈展开清理，也不能用`catch_unwind`恢复。
+- `Option` is not a way to swallow errors; use `Result` when a reason matters.
+- `?` returns early; it does not catch, retry, or log errors. Convert and add context explicitly when needed.
+- With `panic=abort`, do not rely on stack-unwinding cleanup or recovery through `catch_unwind`.
 
-## 来源
+## Sources
 
-[Book第9章](https://doc.rust-lang.org/book/ch09-00-error-handling.html)、[第12章](https://doc.rust-lang.org/book/ch12-00-an-io-project.html)、[Result](https://doc.rust-lang.org/std/result/)、[panic Reference](https://doc.rust-lang.org/stable/reference/panic.html)。
+[Book chapter 9](https://doc.rust-lang.org/book/ch09-00-error-handling.html), [chapter 12](https://doc.rust-lang.org/book/ch12-00-an-io-project.html), [Result](https://doc.rust-lang.org/std/result/), [panic Reference](https://doc.rust-lang.org/stable/reference/panic.html).

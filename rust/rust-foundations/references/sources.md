@@ -1,5 +1,5 @@
-# 来源
+# Sources
 
-- [The Rust Programming Language](https://doc.rust-lang.org/book/)，第3、5、6、19章。
-- [Rust Reference](https://doc.rust-lang.org/stable/reference/)，用于语法和语义核对。
-- Book是教学来源，不替代版本化Reference或标准库API合约。
+- [The Rust Programming Language](https://doc.rust-lang.org/book/), chapters 3, 5, 6, and 19.
+- [Rust Reference](https://doc.rust-lang.org/stable/reference/) for syntax and semantic checks.
+- The Book is a teaching source; it does not replace versioned Reference or standard-library API contracts.

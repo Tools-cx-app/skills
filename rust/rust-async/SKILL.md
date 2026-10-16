@@ -3,25 +3,25 @@ name: rust-async
 description: Use when Rust work involves async functions, await, futures, tasks, streams, async concurrency, runtimes, or blocking work in asynchronous code.
 ---
 
-# Rust 异步
+# Rust Async
 
-## 适用
+## When to Use
 
-用于 Book 第17章的 future、async/await、任务、并发 future 和 stream。Rust语言提供异步语法，运行时、执行器和I/O能力由具体生态提供。
+Use for futures, async/await, tasks, concurrent futures, and streams in Book chapter 17. Rust provides async syntax; runtimes, executors, and I/O facilities come from specific libraries.
 
-## 步骤
+## Steps
 
-1. 先说明调用方需要的future输出、取消行为、并发度和运行时边界。
-2. 区分创建future、轮询future、生成任务和等待结果；不把`async fn`调用当作立即执行。
-3. 并发等待独立future，顺序依赖用`await`串联；阻塞工作移出异步执行器。
-4. 核对跨await保存的借用、`Send`要求、错误传播、取消和资源释放。
-5. 以项目已选runtime和feature验证；不从Book示例推导某个runtime的API。
+1. Define the future's output, cancellation behavior, concurrency limits, and runtime boundary.
+2. Distinguish creating and polling futures, spawning tasks, and awaiting results; calling an async function does not execute its body immediately.
+3. Await independent futures concurrently and sequence dependent work with `await`; move blocking work off the async executor.
+4. Check borrows held across await, `Send` requirements, propagation, cancellation, and resource cleanup.
+5. Verify against the project's chosen runtime and features; do not infer runtime APIs from Book examples.
 
-## Future、Pin与Stream
+## Future, Pin, and Stream
 
-`Future::poll`返回`Ready`或`Pending`；Pending后应通过waker安排后续轮询，不手写忙等，完成后不再次轮询，除非API明确允许。不同async块即使Output相同也是不同匿名类型；集合需要统一类型时考虑泛型组合或固定后的trait object。`Pin`限制被固定值的移动，不是“堆分配”的同义词；`Unpin`允许忽略该限制，不能为消除报错随意实现。Stream按次异步产生值，检查具体crate的Stream/StreamExt、结束和超时合约；Book的trpl是教学辅助，不要求项目采用它。
+`Future::poll` returns `Ready` or `Pending`. After Pending, use the waker to arrange later polling rather than busy-waiting. Do not poll after completion unless the API permits it. Different async blocks have different anonymous types even with the same Output; use generic composition or pinned trait objects when a collection needs a uniform type. `Pin` restricts movement of the pinned value; it does not mean heap allocation. `Unpin` permits ignoring that restriction; do not implement it merely to silence an error. Streams produce values asynchronously in sequence. Check the chosen crate's Stream/StreamExt, termination, and timeout contracts. The Book's trpl is a teaching helper, not a required project runtime.
 
-## 示例
+## Example
 
 ```rust
 async fn add(a: u32, b: u32) -> u32 { a + b }
@@ -32,12 +32,12 @@ fn main() {
 }
 ```
 
-## 误区
+## Common Mistakes
 
-- async函数返回的future惰性推进；创建任务可能立即调度，丢弃任务句柄是否取消任务由runtime决定。
-- 并发不等于并行；runtime线程模型和任务调度决定实际执行。
-- 跨`await`的值可能要求更严格的生命周期或`Send`，按调用上下文核对。
+- Async-function futures advance lazily; spawning a task may schedule it immediately. Whether dropping a task handle cancels it depends on the runtime.
+- Concurrency is not parallelism; runtime threading and scheduling determine execution.
+- Values held across await may face stricter lifetime or `Send` requirements; check the caller's context.
 
-## 来源
+## Sources
 
-[Book第17章](https://doc.rust-lang.org/book/ch17-00-async-await.html)、[async语法Reference](https://doc.rust-lang.org/reference/items/async.html)、[Future](https://doc.rust-lang.org/std/future/trait.Future.html)。
+[Book chapter 17](https://doc.rust-lang.org/book/ch17-00-async-await.html), [async Reference](https://doc.rust-lang.org/reference/items/async.html), [Future](https://doc.rust-lang.org/std/future/trait.Future.html).

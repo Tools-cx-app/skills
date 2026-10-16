@@ -3,31 +3,31 @@ name: rust-docs
 description: Use when Rust work requires checking Book explanations, language rules, standard-library APIs, exact crate versions, Cargo behavior, feature gates, editions, or offline documentation.
 ---
 
-# Rust 文档查询
+# Rust Documentation Lookup
 
-## 适用
+## When to Use
 
-用于需要权威依据的 Rust 判断。Book用于教学主线，Reference用于语言语义，rustdoc用于API，Cargo/Clippy文档用于工具行为。
+Use for Rust decisions requiring authoritative evidence. The Book teaches, the Reference defines language semantics, rustdoc documents APIs, and Cargo/Clippy documentation describes tool behavior.
 
-## 步骤
+## Steps
 
-1. 先确认rustc/cargo、MSRV、edition、target、crate精确版本和features。
-2. 按问题选择来源：Book、Reference、Edition Guide、标准库rustdoc、docs.rs、Cargo Book或Clippy Book。
-3. 打开具体条目核对签名、稳定版本、feature、cfg、Panics/Errors/Safety和示例；搜索摘要不算证据。
-4. 网络不可用时查本地工具链文档、源码或缓存，并标明未核实项；不自动升级或安装。
-5. 输出来源、版本配置、合约、结论和限制；滚动stable不能证明历史MSRV行为。
+1. Confirm rustc/cargo, MSRV, edition, target, exact crate versions, and features.
+2. Choose the Book, Reference, Edition Guide, standard-library rustdoc, docs.rs, Cargo Book, or Clippy Book for the question.
+3. Open the exact entry and check signatures, stability, features, cfg, Panics/Errors/Safety, and examples; search snippets are not evidence.
+4. Offline, check local toolchain documentation, source, or caches and identify unverified claims; do not install or upgrade automatically.
+5. Provide sources, version/configuration, contracts, conclusions, and limits. Rolling stable documentation does not prove historical MSRV behavior.
 
-## 示例
+## Example
 
-查询“某个API在MSRV 1.70是否可用”时，先查看项目实际版本和目标target，再打开`https://doc.rust-lang.org/1.70.0/std/`的具体API条目，核对稳定版本和cfg；不能只看当前stable页面。
+For “is this API available on MSRV 1.70?”, first check the project's actual version and target, then open the exact API entry under `https://doc.rust-lang.org/1.70.0/std/` and check stability and cfg. Do not rely solely on current stable documentation.
 
-## 误区
+## Common Mistakes
 
-- Book的简化说明不替代Reference和API合约。
-- docs.rs展示的feature可能比项目启用的更多。
-- 类型稳定不代表关联方法、trait实现或const用法在目标版本稳定。
-- 页面404或搜索不到不证明API不存在，可能是版本、feature或target差异。
+- Simplified Book explanations do not replace the Reference or API contracts.
+- docs.rs may display more features than the project enables.
+- A stable type does not mean every associated method, trait implementation, or const use is stable on the target version.
+- A 404 or missing search result does not prove an API is absent; versions, features, or targets may differ.
 
-## 来源
+## Sources
 
-[Rust Book](https://doc.rust-lang.org/book/)、[Reference](https://doc.rust-lang.org/stable/reference/)、[标准库](https://doc.rust-lang.org/std/)、[Cargo Book](https://doc.rust-lang.org/cargo/)、[Clippy Book](https://doc.rust-lang.org/stable/clippy/)。
+[Rust Book](https://doc.rust-lang.org/book/), [Reference](https://doc.rust-lang.org/stable/reference/), [standard library](https://doc.rust-lang.org/std/), [Cargo Book](https://doc.rust-lang.org/cargo/), [Clippy Book](https://doc.rust-lang.org/stable/clippy/).

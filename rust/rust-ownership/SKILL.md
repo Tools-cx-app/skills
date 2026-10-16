@@ -3,24 +3,24 @@ name: rust-ownership
 description: Use when Rust work involves ownership, moves, borrowing, references, slices, lifetimes, Box, Rc, RefCell, Drop, interior mutability, or shared data.
 ---
 
-# Rust 所有权
+# Rust Ownership
 
-## 适用
+## When to Use
 
-用于 Book 第4、15章和第16章共享状态部分。先用所有权表达资源关系，再考虑clone、引用计数或锁。
+Use for Book chapters 4 and 15 and the shared-state portion of chapter 16. Express resource relationships through ownership before considering cloning, reference counting, or locks.
 
-## 步骤
+## Steps
 
-1. 标出每个值的拥有者、移动点、借用范围和析构点。
-2. 只读参数优先借用；需要消费时按值接收；需要可变修改时使用独占可变借用。
-3. 用切片表达连续数据视图，用生命周期表达输入引用之间的关系，不用标注制造寿命。
-4. 递归大小或明确堆所有权才用`Box`；多所有者再选`Rc`/`Arc`，运行时借用检查再选`RefCell`。
-5. 跨线程核对`Send`/`Sync`和同步协议；`Arc`不自动让内部值线程安全。
-6. 部分移动、临时值和守卫析构按实际作用域检查；不要依赖猜测的语句末释放。
+1. Identify each value's owner, move points, borrow scope, and destruction point.
+2. Borrow read-only parameters; take values when consuming them; use exclusive mutable borrows for mutation.
+3. Use slices for views of contiguous data and lifetimes for relationships between input references; annotations cannot create a lifetime.
+4. Use `Box` for recursive size or explicit heap ownership; choose `Rc`/`Arc` for multiple owners and `RefCell` for runtime borrow checking.
+5. Check `Send`/`Sync` and synchronization across threads; `Arc` does not make its contents thread-safe.
+6. Check partial moves, temporaries, and guard destruction against actual scopes rather than assumed end-of-statement release.
 
-生命周期标注描述引用之间的约束，不创建或延长存储；返回借用应来自仍存活的输入，无法借用时返回拥有的数据。`Deref`支持智能指针解引用及有限的自动转换，`Drop`负责资源清理，提前清理用`std::mem::drop`而非显式调用drop方法。`Rc`强引用形成环可能泄漏，反向非拥有关系考虑`Weak`；内存泄漏并不因安全Rust而绝对消失。
+Lifetime annotations constrain references; they neither create nor extend storage. A returned borrow must come from input that remains alive; return owned data when borrowing is impossible. `Deref` supports smart-pointer dereferencing and limited coercions. `Drop` handles cleanup; use `std::mem::drop` for early cleanup rather than calling the drop method explicitly. Strong `Rc` cycles can leak; consider `Weak` for non-owning back-links. Safe Rust does not eliminate all memory leaks.
 
-## 示例
+## Example
 
 ```rust
 fn first_word(text: &str) -> &str {
@@ -33,13 +33,13 @@ fn main() {
 }
 ```
 
-## 误区
+## Common Mistakes
 
-- 借用错误不应一律用clone掩盖；先修正接口的拥有关系。
-- `Clone`不承诺深拷贝，`Copy`也不是任意复制的替代品。
-- 实现`Drop`的值不能直接移出非Copy字段；需要替代值时使用明确API。
-- `RefCell`把检查移到运行时，不会消除借用规则或数据竞争。
+- Do not hide every borrow error with cloning; fix the ownership relationship first.
+- `Clone` does not promise a deep copy, and `Copy` does not permit arbitrary duplication.
+- Non-Copy fields cannot be moved directly out of a type implementing `Drop`; use an explicit replacement API when needed.
+- `RefCell` moves checks to runtime; it does not remove borrow rules or data-race constraints.
 
-## 来源
+## Sources
 
-[Book第4章](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)、[第15章](https://doc.rust-lang.org/book/ch15-00-smart-pointers.html)、[第16章](https://doc.rust-lang.org/book/ch16-00-concurrency.html)、[所有权Reference](https://doc.rust-lang.org/stable/reference/)。
+[Book chapter 4](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html), [chapter 15](https://doc.rust-lang.org/book/ch15-00-smart-pointers.html), [chapter 16](https://doc.rust-lang.org/book/ch16-00-concurrency.html), [Reference](https://doc.rust-lang.org/stable/reference/).

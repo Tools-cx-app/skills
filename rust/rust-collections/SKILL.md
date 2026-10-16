@@ -3,24 +3,24 @@ name: rust-collections
 description: Use when Rust work involves Vec, String, HashMap, collection choice, iteration, ownership during traversal, ordering, capacity, or allocation behavior.
 ---
 
-# Rust 集合与迭代器
+# Rust Collections and Iterators
 
-## 适用
+## When to Use
 
-用于 Book 第8章和第13章。先根据数据关系选容器，再根据所有权和访问方式选择迭代。
+Use for Book chapters 8 and 13. Choose a container from data relationships, then choose iteration from ownership and access requirements.
 
-## 步骤
+## Steps
 
-1. 明确元素数量、键值关系、顺序要求、查找方式和生命周期。
-2. 连续可变序列用`Vec`，UTF-8文本用`String`/`&str`，键值查询用`HashMap`；需要排序或稳定顺序时另选合适容器。
-3. 只读用`iter`，原地修改用`iter_mut`，消费集合用`into_iter`；检查`for`的借用或移动。
-4. 预估容量时用`with_capacity`，不把当前增长策略当公开保证；大流量输入避免无界累积。
-5. 迭代器适配器保持意图清晰；性能结论用目标构建和实际负载测量。
-6. 计数和算术明确溢出策略，不能把release名称当作必然环绕保证。
+1. Identify element count, key/value relationships, ordering, lookup patterns, and lifetimes.
+2. Use `Vec` for a contiguous mutable sequence, `String`/`&str` for UTF-8 text, and `HashMap` for keyed lookup. Choose another suitable container when sorted or stable ordering is required.
+3. Use `iter` for reading, `iter_mut` for mutation, and `into_iter` for consumption; check whether `for` borrows or moves.
+4. Use `with_capacity` when capacity can be estimated; current growth strategies are not public guarantees. Avoid unbounded accumulation for large streams.
+5. Keep iterator adapters clear in intent; measure performance with the target build and actual workload.
+6. Choose explicit overflow behavior for counting and arithmetic; a release profile name does not guarantee wrapping.
 
-下面的计数输入为已存在切片，每项最多计数切片长度，故usize足以容纳；连续累计批次或无界流不具备此前提。
+The example counts an existing slice, so each count is at most its length and fits in usize. Accumulating across batches or an unbounded stream does not have that guarantee.
 
-## 示例
+## Example
 
 ```rust
 use std::collections::HashMap;
@@ -38,13 +38,13 @@ fn main() {
 }
 ```
 
-## 误区
+## Common Mistakes
 
-- `String`是UTF-8字节序列，不是可按整数索引的字符数组。
-- `HashMap`迭代顺序和哈希算法不是跨版本固定输出。
-- `for x in values`可能消费集合，`for x in &values`和`for x in &mut values`表达不同借用。
-- 容量、分配次数和迭代器速度不要从实现细节推断。
+- `String` is UTF-8, not a character array addressable by integer index.
+- HashMap iteration order and hash algorithms are not fixed across versions.
+- `for x in values` may consume the collection; `for x in &values` and `for x in &mut values` express different borrows.
+- Do not infer capacity, allocation counts, or iterator speed from implementation details.
 
-## 来源
+## Sources
 
-[Book第8章](https://doc.rust-lang.org/book/ch08-00-common-collections.html)、[第13章](https://doc.rust-lang.org/book/ch13-00-functional-features.html)、[std collections](https://doc.rust-lang.org/std/collections/)、[Iterator](https://doc.rust-lang.org/std/iter/)。
+[Book chapter 8](https://doc.rust-lang.org/book/ch08-00-common-collections.html), [chapter 13](https://doc.rust-lang.org/book/ch13-00-functional-features.html), [std collections](https://doc.rust-lang.org/std/collections/), [Iterator](https://doc.rust-lang.org/std/iter/).

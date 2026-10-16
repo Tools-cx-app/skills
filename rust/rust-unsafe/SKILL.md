@@ -3,27 +3,27 @@ name: rust-unsafe
 description: Use when Rust work involves unsafe blocks, raw pointers, FFI, UnsafeCell, unsafe traits, macros, advanced types, or reviewing a safety invariant.
 ---
 
-# Rust 高级与 Unsafe
+# Advanced and Unsafe Rust
 
-## 适用
+## When to Use
 
-用于 Book 第20章和附录D中需要明确安全边界的工作。默认先寻找安全抽象；无法避免unsafe时，把不变量写成可审阅的契约。
+Use for work with explicit safety boundaries in Book chapter 20 and Appendix D. Seek safe abstractions first; when unsafe is unavoidable, express invariants as reviewable contracts.
 
-## 步骤
+## Steps
 
-1. 先判断安全Rust、已有标准库或成熟crate是否能表达需求。
-2. 每个unsafe操作前写出前置条件、别名规则、初始化、布局、线程和生命周期不变量。
-3. 把unsafe限制在最小边界，向外提供安全API；检查所有调用路径是否维护不变量。
-4. FFI核对ABI、所有权、空指针、错误码、线程和库生命周期；不凭函数名猜合约。
-5. 对裸指针、`UnsafeCell`、unsafe trait和宏展开分别检查；用Miri或目标工具链支持的检查补证据。
+1. Determine whether safe Rust, the standard library, or a mature crate can express the requirement.
+2. Before each unsafe operation, state preconditions and aliasing, initialization, layout, threading, and lifetime invariants.
+3. Keep unsafe within the smallest boundary and expose a safe API; check every caller preserves its invariants.
+4. For FFI, check ABI, ownership, null pointers, error codes, threads, and library lifetimes; never guess contracts from names.
+5. Review raw pointers, `UnsafeCell`, unsafe traits, and macro expansions separately; supplement evidence with Miri or checks supported by the target toolchain.
 
-## 高级边界
+## Advanced Boundaries
 
-Book区分解引用裸指针、调用unsafe函数、访问可变static、实现unsafe trait和访问union字段；unsafe块仍执行借用检查，不能把所有操作归为“不检查”。用安全函数包装unsafe操作时，安全调用者的所有合法输入都必须维护不变量。FFI的`extern` ABI、unsafe extern和属性要求随edition核对。
+The Book distinguishes dereferencing raw pointers, calling unsafe functions, accessing mutable statics, implementing unsafe traits, and accessing union fields. Borrow checking still applies inside unsafe blocks. A safe wrapper must uphold its invariants for every valid input a safe caller can provide. Check edition-specific extern ABI, unsafe extern, and attribute requirements.
 
-宏不自动包含unsafe。`macro_rules!`按token模式匹配/重复展开；过程宏分derive、attribute和function-like，定义在独立的proc-macro crate，接收/返回TokenStream。选择宏是为了生成语法或可变形态，不是替代普通函数；核对作用域、路径卫生、表达式求值次数和错误诊断。普通高级trait/type设计使用rust-types，不能因放在第20章就要求unsafe。
+Macros are not inherently unsafe. `macro_rules!` matches token patterns and expands repetitions. Procedural macros include derive, attribute, and function-like forms, defined in a separate proc-macro crate with TokenStream input/output. Use macros for syntax generation or variable forms, not to replace ordinary functions. Check scope, path hygiene, evaluation count, and diagnostics. Use rust-types for ordinary advanced trait/type design; being in chapter 20 does not require unsafe.
 
-## 示例
+## Example
 
 ```rust
 fn first(values: &[u8]) -> Option<u8> {
@@ -35,13 +35,13 @@ fn main() {
 }
 ```
 
-## 误区
+## Common Mistakes
 
-- `unsafe`只关闭部分编译器检查，不代表代码自动正确或更快。
-- `transmute`、裸指针和FFI不能用“布局看起来一样”证明安全。
-- `UnsafeCell`允许内部可变性，但不取消`&mut`独占和线程同步要求。
-- 宏可以生成危险代码；审查展开后的语义和调用方输入。
+- `unsafe` relaxes only specific compiler restrictions; it does not make code correct or faster automatically.
+- Similar-looking layouts do not prove transmute, raw pointers, or FFI safe.
+- `UnsafeCell` enables interior mutability without removing exclusive `&mut` or synchronization requirements.
+- Macros may generate dangerous code; review expanded semantics and caller inputs.
 
-## 来源
+## Sources
 
-[Book第20章](https://doc.rust-lang.org/book/ch20-00-advanced-features.html)、[Unsafe Rust](https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html)、[Reference unsafe](https://doc.rust-lang.org/stable/reference/unsafe-keyword.html)。
+[Book chapter 20](https://doc.rust-lang.org/book/ch20-00-advanced-features.html), [Unsafe Rust](https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html), [unsafe Reference](https://doc.rust-lang.org/stable/reference/unsafe-keyword.html).
