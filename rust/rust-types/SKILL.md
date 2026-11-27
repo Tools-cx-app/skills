@@ -13,7 +13,7 @@ Use this skill when choosing generics, traits, trait objects, closures, or funct
 
 1. Describe the caller's required behavior and input/output before designing an abstraction.
 2. Prefer generics for a compile-time set of types; use trait objects for runtime heterogeneous values and dynamic dispatch.
-3. Put trait bounds where they are actually needed; use associated types when each implementation has one natural result type.
+3. Put trait bounds where they are actually needed; follow [rust-style](../rust-style/SKILL.md) by placing function and method generic bounds in multiline `where` clauses. Use associated types when each implementation has one natural result type.
 4. Use lifetimes to express reference relationships, not to extend data lifetime.
 5. Check closure capture and call count before choosing `Fn`, `FnMut`, or `FnOnce`.
 6. Use a macro only after a function, generic, or trait cannot express the requirement.
@@ -29,7 +29,10 @@ Use this skill when choosing generics, traits, trait objects, closures, or funct
 ## Example
 
 ```rust
-fn largest<T: Ord + Copy>(items: &[T]) -> Option<T> {
+fn largest<T>(items: &[T]) -> Option<T>
+where
+    T: Ord + Copy,
+{
     items.iter().copied().max()
 }
 

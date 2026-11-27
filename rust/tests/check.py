@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = (
+    "rust-style",
     "rust-foundations", "rust-ownership", "rust-types", "rust-errors",
     "rust-collections", "rust-projects", "rust-testing",
     "rust-concurrency", "rust-async", "rust-unsafe",

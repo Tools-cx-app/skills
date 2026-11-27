@@ -4,6 +4,7 @@ When handling a Rust project or Rust question, call `skill` for the relevant wor
 
 | Work | Skill |
 | --- | --- |
+| Writing, modifying, or reviewing Rust code and examples (mandatory style) | rust-style |
 | Basic syntax, types, patterns, structs, enums, control flow | rust-foundations |
 | Moves, borrowing, lifetimes, smart pointers, Drop, shared ownership | rust-ownership |
 | Generics, traits, closures, trait objects, function pointers | rust-types |
@@ -24,6 +25,8 @@ When handling a Rust project or Rust question, call `skill` for the relevant wor
 3. **Execute:** use the loaded skill bodies as the basis for the stage. Do not skip loading because the task is simple, the user did not name a skill, or an exception seems likely.
 4. **Supplement:** when project reading reveals a new stage, pause and load the newly relevant skill before acting. For example, load rust-projects before changing features and rust-testing/rust-quality before verification.
 
-Load only relevant skills; do not load all 12 for every Rust task. An async file read followed by tests needs rust-async, rust-errors, and rust-testing, plus rust-quality before verification and rust-projects if dependencies change. A task about ownership alone does not need unrelated skills.
+Always load rust-style before writing, modifying, or reviewing Rust code or examples. Enforce its grouped `use` imports, multiline `where` clauses for function and method generic bounds, and `///` comments before functions; documentation need not repeat error types. Pure conceptual or documentation lookup tasks without code do not require rust-style.
+
+Load only relevant skills; do not load all 13 for every Rust task. Implementing async file reading followed by tests needs rust-style, rust-async, rust-errors, and rust-testing, plus rust-quality before verification and rust-projects if dependencies change. An ownership-only refactor needs rust-style and rust-ownership, plus verification skills as needed.
 
 If a required skill is unavailable, pause and check its path, `SKILL.md`, permissions, and whether a restart is needed. If the file is readable, read the complete body as a fallback and explicitly state that the skill tool failed and the file was used instead. A description-only read is not a loaded skill. If the body cannot be obtained, report the missing skill and follow existing project instructions without claiming it was applied. After changing routes, skills, or configuration, quit and restart OpenCode; an old session is not a reload.

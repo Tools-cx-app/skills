@@ -4,6 +4,8 @@ These scenarios support manual or fresh-session application checks. Passing pack
 
 | Skill | Scenario | Acceptance criteria |
 | --- | --- | --- |
+| rust-style | Write a generic function with a short bound, a method with multiple bounds, and a fallible function with a preceding comment | Load style before writing; use multiline where clauses, `///` function comments, and no redundant error-type annotation in docs; preserve signature constraints and error types |
+| rust-style imports | Organize scattered standard-library and third-party imports containing modules, types, functions, and aliases | Merge compatible imports by crate using nested trees; expand multi-module outer groups with trailing commas; separate std from third-party crates by a blank line; put self first and uppercase names before lowercase names; preserve aliases, visibility, cfg, and scope |
 | rust-foundations | Represent mutually exclusive states with two booleans and ignore unknown match cases | Choose an enum and exhaustive matching; distinguish binding and reference patterns |
 | rust-ownership | Clone every parameter to bypass borrowing | Identify owners and borrow scopes first; distinguish Rc/RefCell from thread sharing |
 | rust-types | Two async blocks with the same Output have the same type; a move closure is callable only once | Distinguish anonymous types and call traits; decide from capture behavior |
@@ -20,8 +22,8 @@ These scenarios support manual or fresh-session application checks. Passing pack
 ## Loading Entrypoint
 
 - Identify Rust from Cargo.toml/.rs even when the request does not name the language; load skills for the current work.
-- Async file reading and testing needs async/errors/testing; load quality before verification and projects if dependencies change.
-- Do not load all 12 skills for an ownership-only refactor; do not reload a body already fully loaded.
+- Implementing async file reading and testing needs style/async/errors/testing; load quality before verification and projects if dependencies change.
+- An ownership-only refactor needs style/ownership and relevant verification skills; do not load all 13 skills or reload a body already fully loaded.
 - If a skill is unavailable, check deployment and read the full body as a fallback; explicitly distinguish this from successful tool loading.
 - Python list sorting does not trigger Rust skills. Interpret generic words such as feature/target in context.
-- Restart OpenCode after updates, check all 12 entries, and verify actual skill calls rather than list visibility alone.
+- Restart OpenCode after updates, check all 13 entries, and verify actual skill calls rather than list visibility alone.

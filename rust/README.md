@@ -1,11 +1,12 @@
 # Rust Book Skills
 
-Twelve English skills follow *The Rust Programming Language* as their learning spine and are loaded by task. Read the [loading entrypoint](skill-loading.md) to identify the current stage, then call the relevant skills. The Book is the teaching source; verify language semantics, APIs, Cargo behavior, and lints against the Reference, rustdoc, Cargo Book, and Clippy documentation respectively.
+Thirteen English skills cover Rust development and are loaded by task. The topic skills follow *The Rust Programming Language* as their learning spine; rust-style adds mandatory project style rules. Read the [loading entrypoint](skill-loading.md) to identify the current stage, then call the relevant skills. The Book is the teaching source; verify language semantics, APIs, Cargo behavior, and lints against the Reference, rustdoc, Cargo Book, and Clippy documentation respectively.
 
 ## Skill Index
 
 | Skill | Book coverage | Trigger |
 | --- | --- | --- |
+| [rust-style](rust-style/SKILL.md) | 7, 10, project convention | Mandatory code style: grouped `use` imports, multiline `where` clauses, `///` function comments, no redundant error-type annotations in docs |
 | [rust-foundations](rust-foundations/SKILL.md) | 3, 5, 6, 19 | Syntax, types, expressions, structs, enums, patterns |
 | [rust-ownership](rust-ownership/SKILL.md) | 4, 15, part of 16 | Ownership, borrowing, lifetimes, smart pointers, sharing |
 | [rust-types](rust-types/SKILL.md) | 10, 13, 18, part of 20 | Generics, traits, trait objects, closures, function pointers |
@@ -23,7 +24,7 @@ Each skill includes `references/sources.md`. The bodies distill development deci
 
 ## OpenCode
 
-The global configuration registers this directory and the [skill-loading route](skill-loading.md). On another machine, copy the 12 skill directories to `.opencode/skills/` or `~/.config/opencode/skills/`, then register the directory and route:
+The global configuration registers this directory and the [skill-loading route](skill-loading.md). On another machine, copy the 13 skill directories to `.opencode/skills/` or `~/.config/opencode/skills/`, then register the directory and route:
 
 ```json
 {
@@ -42,4 +43,4 @@ Run from this directory:
 python3 tests/check.py
 ```
 
-The checker validates all 12 packages, links, and Rust examples using the current `rustc`. It is not a Cargo integration test or a multi-version/MSRV matrix. Behavioral scenarios and evidence are in `tests/scenarios.md` and `tests/results.md`.
+The checker validates all 13 packages, links, and Rust examples using the current `rustc`. It is not a Cargo integration test or a multi-version/MSRV matrix. Behavioral scenarios and evidence are in `tests/scenarios.md` and `tests/results.md`.
