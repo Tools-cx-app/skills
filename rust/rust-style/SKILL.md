@@ -1,6 +1,6 @@
 ---
 name: rust-style
-description: Use when writing, modifying, or reviewing Rust code or examples to enforce mandatory style for grouped use imports, generic bounds, and function documentation comments.
+description: Use when writing, modifying, or reviewing Rust code or examples to enforce the official Rust import style and mandatory conventions for generic bounds and function documentation comments.
 ---
 
 # Rust Style
@@ -17,31 +17,31 @@ Load this skill whenever writing, modifying, or reviewing Rust code, including d
 4. Apply the same layout to free functions, methods, trait function declarations, and async functions. For a declaration without a body, place the semicolon after the final predicate instead of adding braces.
 5. Use `///` for explanatory comments immediately preceding a function or method, including private functions. Place documentation before any attributes on that item. Do not use `//` or `/* ... */` for this purpose. Comments inside a function body may use `//`. Do not add documentation to every function solely to satisfy this rule.
 6. Function documentation does not need explicit error-type annotations or a list of concrete `Error` types. Describe failure conditions when useful without repeating the error type already expressed by the signature. Preserve necessary `Result<T, E>` return types and error handling.
-7. Organize `use` declarations using the mandatory import layout below.
-8. Run the project's formatter when applicable, then inspect imports, signatures, and comments manually. Formatting alone does not ensure the required import grouping, move inline generic bounds into `where` clauses, or convert comments into documentation comments. Keep unrelated formatting changes outside the task's scope.
+7. Format `use` declarations according to the official Rust Style Guide's Imports section, summarized below. A single merged import tree per crate is not required.
+8. Run the project's formatter when applicable, then inspect imports, signatures, and comments against these rules. Formatting alone does not move inline generic bounds into `where` clauses or convert comments into documentation comments. Keep unrelated formatting changes outside the task's scope.
 
 Use the Rust keyword `where` without a colon; the colon belongs between a bounded type or lifetime and its bounds. Join multiple bounds for one parameter with `+`. The bound placement rule concerns explicit generic parameters; do not change argument-position or return-position `impl Trait` solely for formatting.
 
 ## Import Layout
 
-- Within the same scope, merge imports from the same crate into one nested `use` tree. Preserve separate declarations when their visibility, attributes, or `cfg` conditions differ.
-- Put standard-library imports first, then a blank line, then third-party crate imports. Keep third-party crates together without blank lines between them, ordered by crate name.
-- For a crate with several module paths, expand the outer braces over multiple lines. Indent each direct child by four spaces and add a trailing comma after every child. Keep short nested groups on one line, and leave a single imported path unwrapped.
-- At each level, put `self` first, then uppercase-leading names before lowercase-leading names, sorting names within each group; put `*` last.
-- Preserve imported names, aliases, visibility, and scope. Grouping imports does not require introducing wildcard imports; retain existing globs when appropriate.
+Follow [Rust Style Guide: Imports](https://doc.rust-lang.org/style-guide/items.html#imports-use-statements). These rules replace any requirement to combine all imports from a crate into one tree:
 
-Example layout (import fragment with third-party dependencies):
+- Keep imports on one line when possible, with no spaces immediately inside braces. For newly written long lists, prefer several imports over one multiline import; do not automatically split existing imports by default.
+- Version-sort imports within each existing group. Blank lines or other items separate groups; do not merge or reorder those groups. Attributes start a new group and prevent reordering across that boundary. The guide does not impose a universal standard-library/third-party grouping scheme.
+- Recursively version-sort names within each import list, with `self` and `super` first and nested groups and glob imports last. Use these rules rather than a separate type-versus-function ordering rule.
+- If an import needs multiple lines, break after the opening brace and before the closing brace, block-indent its contents, and include a trailing comma.
+- If a list contains nested import groups, use multiline form even when it fits on one line. Put each nested group on its own line; pack non-nested entries onto as few lines as possible within the width limit.
+- Recursively normalize `use a::self;` to `use a;`, remove empty imports such as `use a::{};`, and simplify `use a::{b};` to `use a::b;`. Otherwise, do not merge or unmerge import lists or adjust glob imports by default; those transformations require an explicit option or request.
+- Preserve aliases, visibility, attributes, conditional compilation, and scope during formatting.
+
+Example of separate imports from the same crate (an import fragment with a third-party dependency, not a required grouping template):
 
 ```text
-use std::{
-    fmt::{self, Debug},
-    sync::{Arc, atomic::AtomicBool},
-    thread::{JoinHandle, spawn},
-    time::Duration,
-};
+use std::cmp::Ordering;
+use std::mem::{replace, take};
+use std::net::{IpAddr, Ipv4Addr};
 
 use serde::{Deserialize, Serialize};
-use tracing::{Level, info};
 ```
 
 ## Example
@@ -85,8 +85,8 @@ fn main() {
 - Putting an ordinary `//` description immediately before a function violates the documentation comment rule.
 - Omitting an error-type annotation from documentation does not mean removing the error type from the function signature.
 - Passing rustfmt does not establish compliance with these style rules.
-- Splitting imports from one crate into separate declarations, interleaving standard-library and third-party imports, or sorting lowercase names before uppercase names violates the import layout.
+- Requiring one merged import tree per crate, merging existing blank-line groups, or keeping nested import groups on one line conflicts with the import rules above.
 
 ## Sources
 
-These mandatory rules are project conventions. See [source references](references/sources.md) for the Rust syntax they use.
+Imports follow the official Rust Style Guide. The generic-bound and documentation rules are project conventions. See [source references](references/sources.md).
