@@ -17,6 +17,8 @@ The subject line should accurately describe the resulting behavior or outcome, a
 
 Never include build or verification results in commit content: this applies to the subject, body, and trailers, and includes the status or outcome of builds, tests, lint, formatting, and CI. Report those results separately outside the commit message when needed. A commit may describe a build-related code change as its purpose (for example, `Fix build with the updated compiler`), but must not claim that a build or check passed or failed as validation evidence (for example, `Tests: passed`).
 
+Keep commit content in plain prose. Do not use `-`, `--`, `*`, numbered lists, repeated punctuation, or decorative separators for bullets or visual formatting in the subject or body. Retain these characters only when they are part of a required literal, such as a command-line option, file name, identifier, issue reference, or repository-mandated format. Do not add Markdown-style lists merely to organize the commit body.
+
 Prefer one candidate message that best matches the repository's style, and briefly explain the convention and evidence used (for example, the rules in `CONTRIBUTING.md` and consistent recent examples from `git log --oneline` / `git show`). If the rules are missing, history is too short, examples are unrelated, or evidence conflicts, state the uncertainty clearly. Do not invent issue numbers, breaking-change markers, signature lines, or trailers. Keep any build or verification results in the separate response, never in the proposed commit content. If the user only asks for a commit message, do not stage or commit anything.
 
 Examples:
