@@ -6,7 +6,7 @@ Thirteen English skills cover Rust development and are loaded by task. The topic
 
 | Skill | Book coverage | Trigger |
 | --- | --- | --- |
-| [rust-style](rust-style/SKILL.md) | 7, 10, project convention | Official Rust import formatting; mandatory multiline `where` clauses, `///` function comments, no redundant error-type annotations in docs |
+| [rust-style](rust-style/SKILL.md) | 7, 10, project convention | Project import/module rules with official import defaults; multiline function/method/impl bounds; behavior docs vs. implementation comments; expression style |
 | [rust-foundations](rust-foundations/SKILL.md) | 3, 5, 6, 19 | Syntax, types, expressions, structs, enums, patterns |
 | [rust-ownership](rust-ownership/SKILL.md) | 4, 15, part of 16 | Ownership, borrowing, lifetimes, smart pointers, sharing |
 | [rust-types](rust-types/SKILL.md) | 10, 13, 18, part of 20 | Generics, traits, trait objects, closures, function pointers |
